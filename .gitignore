@@ -11,3 +11,6 @@ wheels/
 .env
 .venv/
 __pycache__/
+
+# Windows download metadata
+*:Zone.Identifier
