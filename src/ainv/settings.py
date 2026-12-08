@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     ollama_base_url: str = 'http://localhost:11434/v1'
     ollama_api_key: str = 'ollama'
     openrouter_api_key: str = ''
-    local_model: str = 'llama3.2'
+    local_model: str = 'qwen3:14b'
 
 
 settings = Settings()

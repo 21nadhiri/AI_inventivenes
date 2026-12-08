@@ -1,20 +1,11 @@
+"""Step A: extract the core technical contradiction from a problem statement."""
 import sys
 
-from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelSettings
 from pydantic_ai.output import NativeOutput
 
 from ainv.models import local_model
-
-
-class Contradiction(BaseModel):
-    """A TRIZ technical contradiction extracted from a problem statement."""
-
-    improving_feature: str = Field(description='The parameter we want to improve')
-    worsening_feature: str = Field(description='The parameter that degrades as a result')
-    restated_problem: str = Field(description='One neutral sentence restating the problem')
-    confidence: float = Field(ge=0, le=1, description='How clear the contradiction is')
-
+from ainv.schemas import Contradiction
 
 extractor = Agent(
     local_model(),
@@ -31,6 +22,10 @@ DEFAULT_PROBLEM = (
     'We want the drone frame to be lighter so flight time increases, '
     'but a lighter frame flexes and the camera footage becomes shaky.'
 )
+
+
+def extract(problem: str) -> Contradiction:
+    return extractor.run_sync(problem).output
 
 
 def main() -> None:

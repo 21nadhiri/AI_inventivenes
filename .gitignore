@@ -5,12 +5,13 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
 
 # Virtual environments
-.venv
-.env
 .venv/
-__pycache__/
+
+# Local settings / secrets (copy .env.example to .env)
+.env
 
 # Windows download metadata
 *:Zone.Identifier

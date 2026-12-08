@@ -1,3 +1,4 @@
+"""Lab 4 exercise: extract the IDs of the parameters to improve and to preserve."""
 import sys
 
 from pydantic_ai import Agent, ModelSettings
@@ -5,14 +6,14 @@ from pydantic_ai.output import NativeOutput
 
 from ainv.extract import DEFAULT_PROBLEM
 from ainv.models import local_model
-from ainv.schemas.contradiction import ConflictingPair
-from ainv.schemas.utils import load_parameters
+from ainv.schemas import ConflictingPair
+from ainv.triz import parameter_catalogue
 
 SYSTEM_MESSAGE = f"""You are a TRIZ analyst. From the given problem, extract the IDs of
 the parameters to improve and the parameters to preserve. Use only IDs from this list
 of typical TRIZ parameters:
 
-{load_parameters()}
+{parameter_catalogue()}
 """
 
 extractor = Agent(
