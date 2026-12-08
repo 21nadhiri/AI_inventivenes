@@ -15,6 +15,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-ai-slim", extra = ["openai", "openrouter"] },
     { name = "pydantic-settings" },
+    { name = "python-dotenv" },
     { name = "pytriz" },
 ]
 
@@ -28,6 +29,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.3" },
     { name = "pydantic-ai-slim", extras = ["openai", "openrouter"], specifier = ">=2.68.0" },
     { name = "pydantic-settings", specifier = ">=2.16.3" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "pytriz", specifier = ">=0.4.0" },
 ]
 

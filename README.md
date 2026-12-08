@@ -21,6 +21,7 @@ uv sync
 ## Run
 
 ```bash
+uv run python scripts/hello-pydantic-ai.py   # hello world (gemma3:1b)
 uv run python scripts/smoke_test.py          # is Ollama reachable?
 uv run ainv "your problem statement"         # full pipeline A -> B -> C
 uv run python -m ainv.extract "..."          # step A only
