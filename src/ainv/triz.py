@@ -1,14 +1,10 @@
 """TRIZ vocabulary and contradiction-matrix lookup.
 
 The 39 parameters and 40 principles are Altshuller's standard lists.
-The matrix itself is loaded from data/contradiction_matrix.csv -- see README.
+The 39x39 contradiction matrix is loaded from the copy bundled with pytriz.
 """
 import csv
-from pathlib import Path
-
-from ainv.settings import PROJECT_ROOT
-
-MATRIX_PATH = PROJECT_ROOT / 'data' / 'contradiction_matrix.csv'
+import importlib.resources
 
 PARAMETERS: dict[int, str] = {
     1: 'Weight of moving object',
@@ -76,20 +72,21 @@ def parameter_catalogue() -> str:
     return '\n'.join(f'{i}. {name}' for i, name in PARAMETERS.items())
 
 
-def load_matrix(path: Path = MATRIX_PATH) -> dict[tuple[int, int], list[int]]:
-    """Load the contradiction matrix from a long-format CSV.
+def load_matrix() -> dict[tuple[int, int], list[int]]:
+    """Load Altshuller's contradiction matrix from pytriz's bundled CSV.
 
-    Expected columns: improving,worsening,principles
-    where principles is space- or semicolon-separated, e.g. "35 10 14 27".
+    The CSV is a 39x39 grid separated by ';': row = improving parameter,
+    column = worsening parameter, each cell like "10, 36, 37, 40" (may be empty).
     """
-    if not path.exists():
-        return {}
+    ref = importlib.resources.files('pytriz.resources') / 'matrix_values.csv'
+    with ref.open(encoding='utf-8-sig') as fh:  # utf-8-sig strips the BOM
+        rows = list(csv.reader(fh, delimiter=';'))
     matrix: dict[tuple[int, int], list[int]] = {}
-    with path.open(newline='', encoding='utf-8') as fh:
-        for row in csv.DictReader(fh):
-            key = (int(row['improving']), int(row['worsening']))
-            raw = row['principles'].replace(';', ' ').replace(',', ' ')
-            matrix[key] = [int(p) for p in raw.split()]
+    for improving, row in enumerate(rows, start=1):
+        for worsening, cell in enumerate(row, start=1):
+            ids = [int(t) for t in cell.replace(',', ' ').split()]
+            if ids:
+                matrix[(improving, worsening)] = ids
     return matrix
 
 

@@ -59,7 +59,7 @@ def main() -> None:
     print('\n--- step C: matrix lookup (deterministic) ---')
     ids = lookup(pair.improving_id, pair.worsening_id)
     if not ids:
-        print('  no principles - empty cell, or data/contradiction_matrix.csv not loaded')
+        print('  no principles - this cell of the matrix is empty')
     for line in describe(ids):
         print(f'  {line}')
 
